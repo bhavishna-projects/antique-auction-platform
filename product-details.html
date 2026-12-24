@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Antique Product Details | Antique Auction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-section {
+            min-height: 80vh;
+            padding: 70px 8%;
+            background: #f8f3eb;
+        }
+
+        .details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .details-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .details-info h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 45px;
+            color: #67482c;
+            margin-bottom: 15px;
+        }
+
+        .details-info p {
+            color: #766451;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .details-info h3 {
+            color: #795638;
+            margin: 15px 0;
+        }
+
+        .history {
+            background: #eee4d5;
+            padding: 18px;
+            margin: 20px 0;
+        }
+
+        .details-bid {
+            padding: 13px 28px;
+            background: #795638;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .details-bid:hover {
+            background: #543a24;
+        }
+
+        #bidMessage {
+            margin-top: 15px;
+            color: green;
+        }
+
+        @media(max-width: 768px) {
+
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+
+            .details-image img {
+                height: 320px;
+            }
+
+            .details-info h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span>✦</span> ANTIQUE AUCTION
+        </div>
+
+        <nav>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#collections">Collections</a>
+            <a href="index.html#auctions">Auctions</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="login.html" class="register-btn">Register</a>
+        </div>
+
+    </header>
+
+
+    <!-- PRODUCT DETAILS -->
+    <section class="details-section">
+
+        <div class="details-container">
+
+            <div class="details-image">
+
+                <img
+                    id="productImage"
+                    src=""
+                    alt="Antique product">
+
+            </div>
+
+            <div class="details-info">
+
+                <p>RARE ANTIQUE COLLECTION</p>
+
+                <h1 id="productName"></h1>
+
+                <p id="productDescription"></p>
+
+                <h3 id="startingPrice"></h3>
+
+                <h3 id="currentBid"></h3>
+
+                <div class="history">
+
+                    <h3>Product History</h3>
+
+                    <p id="productHistory"></p>
+
+                </div>
+
+                <button class="details-bid" id="detailsBid">
+                    Place Bid
+                </button>
+
+                <p id="bidMessage"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>✦ ANTIQUE AUCTION</h2>
+
+        <p>Where every treasure tells a story.</p>
+
+        <p>© 2026 Antique Auction Platform. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // PRODUCT INFORMATION
+
+        const products = {
+
+            jewellery: {
+
+                name: "Vintage Jewellery",
+
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900",
+
+                description:
+                    "Discover this beautiful vintage jewellery piece from our exclusive antique collection. A timeless treasure that represents elegance, craftsmanship and history.",
+
+                starting: 3000,
+
+                bid: 5000,
+
+                history:
+                    "This jewellery collection represents classic vintage design and traditional craftsmanship. It is a special addition for antique collectors."
+
+            },
+
+
+            collectibles: {
+
+                name: "Antique Collectibles",
+
+                // Same image URL used in Home Page
+                image: "https://images.unsplash.com/photo-1772300933530-f8acdcea091d?auto=format&fit=crop&fm=jpg&q=80&w=900",
+
+                description:
+                    "Explore unique antique collectibles that bring the charm of the past into your collection.",
+
+                starting: 5000,
+
+                bid: 8000,
+
+                history:
+                    "These collectible treasures represent the beauty of traditional objects and the stories they carry through generations."
+
+            },
+
+
+            paintings: {
+
+                name: "Classic Paintings",
+
+                image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900",
+
+                description:
+                    "Discover beautiful classic paintings that showcase creativity, artistic talent and timeless beauty.",
+
+                starting: 8000,
+
+                bid: 12000,
+
+                history:
+                    "Classic paintings preserve artistic traditions and historical inspiration, making them valuable pieces for art lovers and collectors."
+
+            }
+
+        };
+
+
+        // GET PRODUCT FROM URL
+
+        const params = new URLSearchParams(window.location.search);
+
+        const selectedProduct = params.get("product") || "jewellery";
+
+        const product = products[selectedProduct] || products.jewellery;
+
+
+        // DISPLAY PRODUCT INFORMATION
+
+        document.getElementById("productName").textContent =
+            product.name;
+
+        document.getElementById("productImage").src =
+            product.image;
+
+        document.getElementById("productDescription").textContent =
+            product.description;
+
+        document.getElementById("startingPrice").textContent =
+            "Starting Price: ₹" +
+            product.starting.toLocaleString("en-IN");
+
+
+        // CURRENT BID
+
+        let currentBid = product.bid;
+
+        const bidDisplay =
+            document.getElementById("currentBid");
+
+        bidDisplay.textContent =
+            "Current Bid: ₹" +
+            currentBid.toLocaleString("en-IN");
+
+
+        // PRODUCT HISTORY
+
+        document.getElementById("productHistory").textContent =
+            product.history;
+
+
+        // PLACE BID FUNCTION
+
+        document.getElementById("detailsBid")
+            .addEventListener("click", function() {
+
+                const input = prompt("Enter your bid amount (₹):");
+
+                if (input === null || input.trim() === "") {
+                    return;
+                }
+
+                const newBid = Number(input);
+
+                if (!Number.isFinite(newBid) || newBid <= currentBid) {
+
+                    document.getElementById("bidMessage").textContent =
+                        "Please enter a bid higher than ₹" +
+                        currentBid.toLocaleString("en-IN");
+
+                    document.getElementById("bidMessage").style.color =
+                        "red";
+
+                    return;
+                }
+
+                currentBid = newBid;
+
+                bidDisplay.textContent =
+                    "Current Bid: ₹" +
+                    currentBid.toLocaleString("en-IN");
+
+                document.getElementById("bidMessage").textContent =
+                    "Your bid has been placed successfully!";
+
+                document.getElementById("bidMessage").style.color =
+                    "green";
+
+            });
+
+    </script>
+
+</body>
+
+</html>

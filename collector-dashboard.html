@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Collector Dashboard | Antique Auction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f3eb;
+            color: #382719;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: #382719;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #e2bd78;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #e2bd78;
+        }
+
+        .logout-btn {
+            background: #a87936;
+            padding: 9px 15px;
+            border-radius: 5px;
+        }
+
+        .logout-btn:hover {
+            background: #e2bd78;
+            color: #382719;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.7s ease;
+        }
+
+        .welcome p {
+            color: #a87936;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .welcome h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            margin-top: 8px;
+        }
+
+        /* PROFILE */
+
+        .profile {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: 0.3s ease;
+        }
+
+        .profile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #8b5e32;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+
+        .profile h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+        }
+
+        .profile p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: #8b5e32;
+            margin-top: 10px;
+        }
+
+        /* BIDDING HISTORY */
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        th {
+            color: #8b5e32;
+            background: #f8f3eb;
+        }
+
+        tbody tr:hover {
+            background: #faf6ef;
+        }
+
+        .status {
+            color: #26723a;
+            background: #e5f5e8;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+        }
+
+        .status.pending {
+            color: #9a651c;
+            background: #fff0d8;
+        }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #8b5e32;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #382719;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #382719;
+            color: white;
+            font-size: 13px;
+            margin-top: 50px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeInUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav div:last-child {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 34px;
+            }
+
+            .profile {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">✦ ANTIQUE AUCTION</div>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="live-bidding.html">Live Bidding</a>
+
+            <a href="expert-valuation.html">Valuation</a>
+
+            <a href="#" class="logout-btn" onclick="logoutUser(event)">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <p>COLLECTOR'S SPACE</p>
+
+            <h1>
+                Welcome Back, <span id="welcomeName">Collector</span>!
+            </h1>
+
+        </div>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <div class="profile-icon">👤</div>
+
+            <div>
+
+                <h2 id="collectorName">Collector Name</h2>
+
+                <p>Antique Auction Member</p>
+
+                <p id="collectorEmail">collector@example.com</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <p>Total Bids</p>
+
+                <h2>12</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Auctions Won</p>
+
+                <h2>3</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Active Auctions</p>
+
+                <h2>4</h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- BIDDING HISTORY -->
+
+        <h2 class="section-title">
+            My Bidding History
+        </h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+                        <th>My Bid</th>
+                        <th>Date</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Vintage Gold Necklace</td>
+                        <td>₹6,000</td>
+                        <td>21 Dec 2026</td>
+                        <td>
+                            <span class="status">Won</span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Antique Collectibles</td>
+                        <td>₹8,500</td>
+                        <td>20 Dec 2026</td>
+                        <td>
+                            <span class="status pending">Pending</span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Classic Paintings</td>
+                        <td>₹12,500</td>
+                        <td>19 Dec 2026</td>
+                        <td>
+                            <span class="status">Won</span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <a href="live-bidding.html" class="btn">
+                Explore Live Auctions →
+            </a>
+
+            <a href="index.html#collections" class="btn">
+                Browse Collections →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Antique Auction Platform. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // CHECK LOGIN SESSION
+
+        let savedUser = null;
+
+        try {
+
+            savedUser = JSON.parse(
+                localStorage.getItem("antiqueUser")
+            );
+
+        } catch (error) {
+
+            savedUser = null;
+
+        }
+
+
+        if (!savedUser || savedUser.role !== "collector") {
+
+            window.location.replace("login.html");
+
+        } else {
+
+            document.getElementById("collectorName").textContent =
+                savedUser.name || "Collector";
+
+            document.getElementById("welcomeName").textContent =
+                savedUser.name || "Collector";
+
+            document.getElementById("collectorEmail").textContent =
+                savedUser.email || "collector@example.com";
+
+        }
+
+
+        // LOGOUT FUNCTION
+
+        function logoutUser(event) {
+
+            event.preventDefault();
+
+            localStorage.removeItem("antiqueUser");
+
+            window.location.replace("index.html");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

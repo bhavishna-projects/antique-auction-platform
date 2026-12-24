@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expert Valuation | Antique Auction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f3eb;
+            color: #382719;
+        }
+
+        nav {
+            background: #382719;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e2bd78;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e2bd78;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 55px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            animation: fadeIn 0.7s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c8b3;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #a87936;
+            box-shadow: 0 0 5px rgba(168,121,54,0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #8b5e32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #382719;
+            transform: translateY(-2px);
+        }
+
+        #successMessage {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e7f4e8;
+            color: #27632c;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        #errorMessage {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fdeaea;
+            color: #a52a2a;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #382719;
+            color: white;
+            font-size: 13px;
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav div:last-child {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .container {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">✦ Antique Auction</div>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#collections">Collections</a>
+
+            <a href="index.html#auctions">Auctions</a>
+
+            <a href="login.html">Login</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- VALUATION FORM -->
+
+    <div class="container">
+
+        <h1>Expert Valuation</h1>
+
+        <p class="subtitle">
+            Submit your antique details to request an estimated valuation.
+        </p>
+
+        <form id="valuationForm">
+
+            <label for="productName">Product Name</label>
+
+            <input
+                type="text"
+                id="productName"
+                placeholder="Enter antique product name"
+                required
+            >
+
+            <label for="category">Product Category</label>
+
+            <select id="category" required>
+
+                <option value="">Select Category</option>
+
+                <option>Jewellery</option>
+
+                <option>Collectibles</option>
+
+                <option>Paintings</option>
+
+                <option>Furniture</option>
+
+                <option>Other</option>
+
+            </select>
+
+            <label for="age">Estimated Age</label>
+
+            <input
+                type="text"
+                id="age"
+                placeholder="Example: 50 years old"
+                required
+            >
+
+            <label for="price">Expected Price (₹)</label>
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Enter expected price"
+                min="1"
+                required
+            >
+
+            <label for="description">Product Description</label>
+
+            <textarea
+                id="description"
+                placeholder="Describe your antique product..."
+                required
+            ></textarea>
+
+            <label for="image">Upload Product Image</label>
+
+            <input
+                type="file"
+                id="image"
+                accept="image/*"
+                required
+            >
+
+            <button type="submit">
+                Submit Valuation Request
+            </button>
+
+        </form>
+
+        <div id="successMessage" role="status" aria-live="polite">
+            Your valuation request has been submitted successfully!
+        </div>
+
+        <div id="errorMessage" role="alert"></div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Antique Auction Platform. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const form = document.getElementById("valuationForm");
+
+        const successMessage =
+            document.getElementById("successMessage");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            successMessage.style.display = "none";
+
+            errorMessage.style.display = "none";
+
+
+            const productName =
+                document.getElementById("productName").value.trim();
+
+            const category =
+                document.getElementById("category").value;
+
+            const age =
+                document.getElementById("age").value.trim();
+
+            const price =
+                document.getElementById("price").value;
+
+            const description =
+                document.getElementById("description").value.trim();
+
+            const imageFile =
+                document.getElementById("image").files[0];
+
+
+            if (!imageFile) {
+
+                showError("Please upload a product image.");
+
+                return;
+
+            }
+
+
+            if (!imageFile.type.startsWith("image/")) {
+
+                showError("Please select a valid image file.");
+
+                return;
+
+            }
+
+
+            // IMAGE SIZE LIMIT: 2 MB
+
+            if (imageFile.size > 2 * 1024 * 1024) {
+
+                showError("Image size must be below 2 MB.");
+
+                return;
+
+            }
+
+
+            const reader = new FileReader();
+
+
+            reader.onload = function() {
+
+                let requests = [];
+
+                try {
+
+                    requests = JSON.parse(
+                        localStorage.getItem("valuationRequests") || "[]"
+                    );
+
+                    if (!Array.isArray(requests)) {
+                        requests = [];
+                    }
+
+                } catch (error) {
+
+                    requests = [];
+
+                }
+
+
+                const newRequest = {
+
+                    id: Date.now(),
+
+                    productName: productName,
+
+                    category: category,
+
+                    age: age,
+
+                    price: price,
+
+                    description: description,
+
+                    image: reader.result,
+
+                    status: "Pending",
+
+                    submittedDate: new Date().toLocaleDateString("en-IN")
+
+                };
+
+
+                requests.push(newRequest);
+
+
+                try {
+
+                    localStorage.setItem(
+                        "valuationRequests",
+                        JSON.stringify(requests)
+                    );
+
+                    form.reset();
+
+                    successMessage.style.display = "block";
+
+                    successMessage.textContent =
+                        "Your valuation request has been submitted successfully!";
+
+                } catch (error) {
+
+                    showError(
+                        "Unable to save the request. Browser storage may be full."
+                    );
+
+                }
+
+            };
+
+
+            reader.onerror = function() {
+
+                showError("Unable to read the selected image.");
+
+            };
+
+
+            reader.readAsDataURL(imageFile);
+
+        });
+
+
+        function showError(message) {
+
+            errorMessage.textContent = message;
+
+            errorMessage.style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

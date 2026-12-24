@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Antique Auction | Discover Timeless Treasures</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- VALUATION REQUESTS STYLE -->
+    <style>
+
+        .valuation-display {
+            padding: 70px 8%;
+            background: #f8f4ed;
+        }
+
+        .valuation-display .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .valuation-count {
+            background: #eaddc7;
+            padding: 13px 18px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 14px;
+            color: #30251d;
+        }
+
+        .valuation-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(260px, 320px)
+            );
+            gap: 25px;
+        }
+
+        .valuation-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(48,37,29,0.08);
+        }
+
+        .valuation-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background: #eee5d8;
+            display: block;
+        }
+
+        .valuation-info {
+            padding: 20px;
+        }
+
+        .valuation-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            color: #30251d;
+            margin-bottom: 12px;
+        }
+
+        .valuation-info p {
+            font-size: 13px;
+            color: #655548;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .valuation-status {
+            display: inline-block;
+            background: #fff0d5;
+            color: #94631d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .valuation-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .valuation-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .valuation-approve {
+            background: #526b4b;
+        }
+
+        .valuation-reject {
+            background: #963f35;
+        }
+
+        .valuation-empty {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            color: #806f5e;
+        }
+
+        @media(max-width: 600px) {
+
+            .valuation-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span>✦</span> ANTIQUE AUCTION
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#auctions">Auctions</a>
+            <a href="expert-valuation.html">Expert Valuation</a>
+            <a href="seller-dashboard.html">Seller Dashboard</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="login.html" class="register-btn">Register</a>
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="subtitle">DISCOVER THE BEAUTY OF HISTORY</p>
+
+            <h1>
+                Every Antique <br>
+                Has a <span>Story.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore rare treasures, timeless collectibles
+                and extraordinary antiques from around the world.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#collections" class="primary-btn">
+                    Explore Collection →
+                </a>
+
+                <a href="#auctions" class="secondary-btn">
+                    View Auctions
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=1000"
+                alt="Vintage antique painting">
+
+        </div>
+
+    </section>
+
+
+    <!-- COLLECTIONS SECTION -->
+    <section class="collections" id="collections">
+
+        <div class="section-heading">
+
+            <p>CURATED FOR COLLECTORS</p>
+
+            <h2>Explore Our Collections</h2>
+
+            <span>
+                Discover beautiful pieces that carry history and elegance.
+            </span>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="search-filter">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search antique products...">
+
+            <select id="categoryFilter">
+
+                <option value="all">All Categories</option>
+                <option value="jewellery">Jewellery</option>
+                <option value="collectibles">Collectibles</option>
+                <option value="paintings">Paintings</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- PRODUCT CARDS -->
+        <div class="product-container" id="productContainer">
+
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card" data-category="jewellery">
+
+                <img
+                    src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700"
+                    alt="Vintage Jewellery">
+
+                <div class="product-info">
+
+                    <h3>Vintage Jewellery</h3>
+
+                    <p>Rare vintage jewellery collection.</p>
+
+                    <h4>Current Bid: ₹5,000</h4>
+
+                    <button
+                        class="bid-btn"
+                        data-name="Vintage Jewellery"
+                        data-price="5000">
+
+                        Place Bid
+
+                    </button>
+
+                    <a
+                        href="product-details.html?product=jewellery"
+                        class="primary-btn">
+
+                        View Details →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card" data-category="collectibles">
+
+                <img
+                    src="https://images.unsplash.com/photo-1772300933530-f8acdcea091d?auto=format&fit=crop&fm=jpg&q=80&w=700"
+                    alt="Antique Collectibles">
+
+                <div class="product-info">
+
+                    <h3>Antique Collectibles</h3>
+
+                    <p>Unique treasures from the past.</p>
+
+                    <h4>Current Bid: ₹8,000</h4>
+
+                    <button
+                        class="bid-btn"
+                        data-name="Antique Collectibles"
+                        data-price="8000">
+
+                        Place Bid
+
+                    </button>
+
+                    <a
+                        href="product-details.html?product=collectibles"
+                        class="primary-btn">
+
+                        View Details →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card" data-category="paintings">
+
+                <img
+                    src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700"
+                    alt="Classic Paintings">
+
+                <div class="product-info">
+
+                    <h3>Classic Paintings</h3>
+
+                    <p>Beautiful historical artwork.</p>
+
+                    <h4>Current Bid: ₹12,000</h4>
+
+                    <button
+                        class="bid-btn"
+                        data-name="Classic Paintings"
+                        data-price="12000">
+
+                        Place Bid
+
+                    </button>
+
+                    <a
+                        href="product-details.html?product=paintings"
+                        class="primary-btn">
+
+                        View Details →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <p id="noResults" style="display:none;">
+            No products found.
+        </p>
+
+    </section>
+
+
+    <!-- UPCOMING AUCTIONS -->
+    <section class="auctions" id="auctions">
+
+        <div class="auction-content">
+
+            <p>DON'T MISS OUT</p>
+
+            <h2>Discover Our Upcoming Auctions</h2>
+
+            <span>
+                Find extraordinary antiques and participate
+                in exciting bidding experiences.
+            </span>
+
+            <a href="live-bidding.html" class="primary-btn">
+                Discover Auctions →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERT VALUATION SECTION -->
+    <section class="about" id="valuation">
+
+        <p>KNOW YOUR ANTIQUE'S VALUE</p>
+
+        <h2>
+            Discover the True Value of Your Treasures.
+        </h2>
+
+        <p>
+            Have a rare antique item? Submit its details and
+            request an estimated valuation through our platform.
+        </p>
+
+        <a href="expert-valuation.html" class="primary-btn">
+            Request Expert Valuation →
+        </a>
+
+    </section>
+
+
+    <!-- VALUATION REQUESTS DISPLAY -->
+    <section class="valuation-display">
+
+        <div class="section-heading">
+
+            <p>SUBMITTED ANTIQUES</p>
+
+            <h2>Valuation Requests</h2>
+
+            <span>
+                Explore antiques submitted for expert valuation.
+            </span>
+
+        </div>
+
+        <div class="valuation-count" id="homeValuationCount">
+            Total Requests: 0
+        </div>
+
+        <div class="valuation-grid" id="homeValuationGrid"></div>
+
+    </section>
+
+
+    <!-- SELLER DASHBOARD SECTION -->
+    <section class="about" id="seller">
+
+        <p>SELL YOUR TREASURES</p>
+
+        <h2>
+            Share Your Antiques With The World.
+        </h2>
+
+        <p>
+            List your valuable antique products, manage your
+            auctions and connect with collectors.
+        </p>
+
+        <a href="seller-dashboard.html" class="primary-btn">
+            Visit Seller Dashboard →
+        </a>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <p>OUR STORY</p>
+
+        <h2>
+            Preserving History, Connecting Collectors.
+        </h2>
+
+        <p>
+            Our platform brings antique lovers and collectors together.
+            Discover authentic treasures, explore their history and
+            experience the excitement of online auctions.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>✦ ANTIQUE AUCTION</h2>
+
+        <p>Where every treasure tells a story.</p>
+
+        <p>
+            © 2026 Antique Auction Platform.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="script.js"></script>
+
+
+    <!-- VALUATION REQUEST JAVASCRIPT -->
+    <script>
+
+        function displayHomeValuationRequests() {
+
+            const requests = JSON.parse(
+                localStorage.getItem("valuationRequests") || "[]"
+            );
+
+            const grid = document.getElementById("homeValuationGrid");
+
+            const count = document.getElementById("homeValuationCount");
+
+            grid.replaceChildren();
+
+            count.textContent = "Total Requests: " + requests.length;
+
+            if (requests.length === 0) {
+
+                const empty = document.createElement("div");
+
+                empty.className = "valuation-empty";
+
+                empty.textContent =
+                    "No valuation requests submitted yet.";
+
+                grid.appendChild(empty);
+
+                return;
+
+            }
+
+            requests.forEach((request, index) => {
+
+                const card = document.createElement("div");
+
+                card.className = "valuation-card";
+
+
+                const image = document.createElement("img");
+
+                image.alt = request.productName || "Antique product";
+
+                if (request.image) {
+
+                    image.src = request.image;
+
+                }
+
+
+                const info = document.createElement("div");
+
+                info.className = "valuation-info";
+
+
+                const heading = document.createElement("h3");
+
+                heading.textContent =
+                    request.productName || "Unnamed Product";
+
+
+                const category = document.createElement("p");
+
+                category.textContent =
+                    "Category: " + (request.category || "N/A");
+
+
+                const age = document.createElement("p");
+
+                age.textContent =
+                    "Estimated Age: " + (request.age || "N/A");
+
+
+                const price = document.createElement("p");
+
+                price.textContent =
+                    "Expected Price: ₹" + (request.price || "N/A");
+
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    "Description: " + (request.description || "N/A");
+
+
+                const status = document.createElement("span");
+
+                status.className = "valuation-status";
+
+                status.textContent =
+                    "Status: " + (request.status || "Pending");
+
+
+                const actions = document.createElement("div");
+
+                actions.className = "valuation-actions";
+
+
+                const approve = document.createElement("button");
+
+                approve.className = "valuation-approve";
+
+                approve.textContent = "Approve";
+
+
+                const reject = document.createElement("button");
+
+                reject.className = "valuation-reject";
+
+                reject.textContent = "Reject";
+
+
+                approve.addEventListener("click", () => {
+
+                    updateHomeValuationStatus(index, "Approved");
+
+                });
+
+
+                reject.addEventListener("click", () => {
+
+                    updateHomeValuationStatus(index, "Rejected");
+
+                });
+
+
+                actions.append(approve, reject);
+
+
+                info.append(
+                    heading,
+                    category,
+                    age,
+                    price,
+                    description,
+                    status,
+                    actions
+                );
+
+
+                card.append(image, info);
+
+                grid.appendChild(card);
+
+            });
+
+        }
+
+
+        function updateHomeValuationStatus(index, newStatus) {
+
+            const requests = JSON.parse(
+                localStorage.getItem("valuationRequests") || "[]"
+            );
+
+            if (!requests[index]) return;
+
+            requests[index].status = newStatus;
+
+            localStorage.setItem(
+                "valuationRequests",
+                JSON.stringify(requests)
+            );
+
+            displayHomeValuationRequests();
+
+            alert("Request " + newStatus + " successfully!");
+
+        }
+
+
+        displayHomeValuationRequests();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Bidding | Antique Auction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f3eb;
+            color: #382719;
+        }
+
+        nav {
+            background: #382719;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e2bd78;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e2bd78;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        .heading p {
+            color: #a87936;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 45px;
+            margin-top: 10px;
+        }
+
+        .auction-container {
+            max-width: 1000px;
+            margin: 20px auto 60px;
+            padding: 20px;
+        }
+
+        .auction-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            gap: 30px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+
+        .auction-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transform: translateY(-3px);
+        }
+
+        .auction-card img {
+            width: 45%;
+            min-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .auction-info {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .live-tag {
+            display: inline-block;
+            background: #a83232;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .auction-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .auction-info p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .bid-box {
+            background: #f8f3eb;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .bid-box h3 {
+            color: #8b5e32;
+            font-size: 14px;
+        }
+
+        .bid-amount {
+            font-size: 27px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .bid-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c8b3;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .bid-box input:focus {
+            outline: none;
+            border-color: #a87936;
+        }
+
+        .bid-box button {
+            width: 100%;
+            padding: 13px;
+            background: #8b5e32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .bid-box button:hover {
+            background: #382719;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .bid-history {
+            margin-top: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .bid-history h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .bid-history p {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #382719;
+            color: white;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav div:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .auction-card {
+                flex-direction: column;
+            }
+
+            .auction-card img {
+                width: 100%;
+                min-height: 220px;
+            }
+
+            .heading h1 {
+                font-size: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">✦ ANTIQUE AUCTION</div>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#collections">Collections</a>
+
+            <a href="expert-valuation.html">Expert Valuation</a>
+
+            <a href="login.html">Login</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="heading">
+
+        <p>EXCLUSIVE AUCTION EXPERIENCE</p>
+
+        <h1>Live Bidding</h1>
+
+        <p>Place your bid and discover extraordinary treasures.</p>
+
+    </section>
+
+
+    <!-- AUCTION CONTENT -->
+
+    <div class="auction-container">
+
+        <div class="auction-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900"
+                alt="Vintage Antique Gold Jewellery">
+
+            <div class="auction-info">
+
+                <span class="live-tag">● LIVE AUCTION</span>
+
+                <h2>Vintage Gold Necklace</h2>
+
+                <p>
+                    A beautiful vintage gold necklace featuring
+                    traditional craftsmanship and elegant detailing.
+                    A special collectible for antique jewellery lovers.
+                </p>
+
+                <div class="bid-box">
+
+                    <h3>CURRENT HIGHEST BID</h3>
+
+                    <div class="bid-amount" id="currentBid">
+                        ₹5,000
+                    </div>
+
+                    <p>Enter an amount higher than the current bid.</p>
+
+                    <input
+                        type="number"
+                        id="bidInput"
+                        placeholder="Enter your bid amount"
+                        min="5001"
+                        step="1"
+                    >
+
+                    <button onclick="placeLiveBid()">
+                        Place Your Bid
+                    </button>
+
+                    <p id="message" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BID HISTORY -->
+
+        <div class="bid-history">
+
+            <h3>Recent Bidding Activity</h3>
+
+            <div id="bidHistory"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Antique Auction Platform. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // CHECK COLLECTOR LOGIN
+
+        let savedUser = null;
+
+        try {
+
+            savedUser = JSON.parse(
+                localStorage.getItem("antiqueUser")
+            );
+
+        } catch (error) {
+
+            savedUser = null;
+
+        }
+
+
+        // AUCTION SETTINGS
+
+        const startingBid = 5000;
+
+        let currentBid = startingBid;
+
+        let bidHistory = [];
+
+
+        // LOAD SAVED BIDS
+
+        try {
+
+            bidHistory = JSON.parse(
+                localStorage.getItem("necklaceBids") || "[]"
+            );
+
+            if (!Array.isArray(bidHistory)) {
+                bidHistory = [];
+            }
+
+        } catch (error) {
+
+            bidHistory = [];
+
+        }
+
+
+        // FIND CURRENT HIGHEST BID
+
+        bidHistory.forEach(function(bid) {
+
+            if (Number(bid.amount) > currentBid) {
+
+                currentBid = Number(bid.amount);
+
+            }
+
+        });
+
+
+        // DISPLAY CURRENT BID
+
+        function updateCurrentBid() {
+
+            document.getElementById("currentBid").textContent =
+                "₹" + currentBid.toLocaleString("en-IN");
+
+            document.getElementById("bidInput").min =
+                currentBid + 1;
+
+        }
+
+
+        // DISPLAY BID HISTORY
+
+        function displayBidHistory() {
+
+            const historyContainer =
+                document.getElementById("bidHistory");
+
+            historyContainer.innerHTML = "";
+
+            if (bidHistory.length === 0) {
+
+                const emptyMessage = document.createElement("p");
+
+                emptyMessage.textContent = "No bids placed yet.";
+
+                historyContainer.appendChild(emptyMessage);
+
+                return;
+
+            }
+
+            bidHistory.slice().reverse().forEach(function(bid) {
+
+                const historyItem = document.createElement("p");
+
+                historyItem.textContent =
+                    bid.name + " placed a bid of ₹" +
+                    Number(bid.amount).toLocaleString("en-IN");
+
+                historyContainer.appendChild(historyItem);
+
+            });
+
+        }
+
+
+        // PLACE LIVE BID
+
+        function placeLiveBid() {
+
+            const message = document.getElementById("message");
+
+            const bidInput = document.getElementById("bidInput");
+
+            const newBid = Number(bidInput.value);
+
+
+            if (!savedUser || savedUser.role !== "collector") {
+
+                message.style.color = "red";
+
+                message.textContent =
+                    "Please login with your collector account to place a bid.";
+
+                return;
+
+            }
+
+
+            if (!Number.isSafeInteger(newBid) || newBid <= currentBid) {
+
+                message.style.color = "red";
+
+                message.textContent =
+                    "Enter a whole number higher than ₹" +
+                    currentBid.toLocaleString("en-IN");
+
+                return;
+
+            }
+
+
+            const newBidRecord = {
+
+                name: savedUser.name || "Collector",
+
+                amount: newBid,
+
+                date: new Date().toLocaleString("en-IN")
+
+            };
+
+
+            bidHistory.push(newBidRecord);
+
+
+            try {
+
+                localStorage.setItem(
+                    "necklaceBids",
+                    JSON.stringify(bidHistory)
+                );
+
+            } catch (error) {
+
+                bidHistory.pop();
+
+                message.style.color = "red";
+
+                message.textContent =
+                    "Unable to save your bid. Browser storage may be full.";
+
+                return;
+
+            }
+
+
+            currentBid = newBid;
+
+            updateCurrentBid();
+
+            displayBidHistory();
+
+
+            message.style.color = "green";
+
+            message.textContent =
+                "Your bid has been placed successfully!";
+
+
+            bidInput.value = "";
+
+        }
+
+
+        // INITIAL DISPLAY
+
+        updateCurrentBid();
+
+        displayBidHistory();
+
+    </script>
+
+</body>
+
+</html>

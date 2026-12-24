@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Valuation Requests | Antique Auction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f4ed;
+            color: #30251d;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #30251d;
+            color: #e2bd78;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #806f5e;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .request-count {
+            background: #eaddc7;
+            padding: 13px 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        /* REQUEST GRID */
+
+        .request-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+            justify-content: start;
+            gap: 25px;
+        }
+
+        /* REQUEST CARD */
+
+        .request-card {
+            width: 100%;
+            max-width: 340px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(48, 37, 29, 0.08);
+        }
+
+        /* IMAGE SIZE FIX */
+
+        .request-card img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            object-position: center;
+            background: #eee5d8;
+        }
+
+        /* PRODUCT DETAILS */
+
+        .request-info {
+            padding: 20px;
+        }
+
+        .request-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .request-info p {
+            font-size: 13px;
+            margin-bottom: 9px;
+            color: #655548;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            background: #fff0d5;
+            color: #94631d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 10px 0 15px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .approve {
+            background: #526b4b;
+            color: white;
+        }
+
+        .reject {
+            background: #963f35;
+            color: white;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty-message {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            color: #806f5e;
+            width: 100%;
+            grid-column: 1 / -1;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            header h2 {
+                font-size: 24px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .page-title {
+                font-size: 30px;
+            }
+
+            .request-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .request-card {
+                max-width: 100%;
+            }
+
+            .request-card img {
+                height: 190px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>✦ ANTIQUE AUCTION</h2>
+
+        <a href="index.html">← Back to Home</a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <h1 class="page-title">Valuation Requests</h1>
+
+        <p class="subtitle">
+            Review and manage submitted antique valuation requests.
+        </p>
+
+        <div class="request-count" id="requestCount">
+            Total Requests: 0
+        </div>
+
+        <div class="request-grid" id="requestGrid"></div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function displayRequests() {
+
+            const requests = JSON.parse(
+                localStorage.getItem("valuationRequests") || "[]"
+            );
+
+            const grid = document.getElementById("requestGrid");
+
+            const count = document.getElementById("requestCount");
+
+            grid.replaceChildren();
+
+            count.textContent = "Total Requests: " + requests.length;
+
+            if (requests.length === 0) {
+
+                const empty = document.createElement("div");
+
+                empty.className = "empty-message";
+
+                empty.textContent = "No valuation requests submitted yet.";
+
+                grid.appendChild(empty);
+
+                return;
+
+            }
+
+            requests.forEach((request, index) => {
+
+                const card = document.createElement("div");
+
+                card.className = "request-card";
+
+
+                // PRODUCT IMAGE
+
+                const image = document.createElement("img");
+
+                image.alt = request.productName || "Antique product";
+
+                if (request.image) {
+
+                    image.src = request.image;
+
+                } else {
+
+                    image.alt = "No product image uploaded";
+
+                }
+
+
+                // PRODUCT INFORMATION
+
+                const info = document.createElement("div");
+
+                info.className = "request-info";
+
+
+                const heading = document.createElement("h3");
+
+                heading.textContent =
+                    request.productName || "Unnamed Product";
+
+
+                const category = document.createElement("p");
+
+                category.textContent =
+                    "Category: " + (request.category || "N/A");
+
+
+                const age = document.createElement("p");
+
+                age.textContent =
+                    "Estimated Age: " + (request.age || "N/A");
+
+
+                const price = document.createElement("p");
+
+                price.textContent =
+                    "Expected Price: ₹" + (request.price || "N/A");
+
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    "Description: " + (request.description || "N/A");
+
+
+                // STATUS
+
+                const status = document.createElement("span");
+
+                status.className = "status";
+
+                status.textContent =
+                    "Status: " + (request.status || "Pending");
+
+
+                // ACTION BUTTONS
+
+                const actions = document.createElement("div");
+
+                actions.className = "actions";
+
+
+                const approve = document.createElement("button");
+
+                approve.className = "approve";
+
+                approve.textContent = "Approve";
+
+
+                const reject = document.createElement("button");
+
+                reject.className = "reject";
+
+                reject.textContent = "Reject";
+
+
+                approve.addEventListener("click", function () {
+
+                    updateStatus(index, "Approved");
+
+                });
+
+
+                reject.addEventListener("click", function () {
+
+                    updateStatus(index, "Rejected");
+
+                });
+
+
+                actions.append(approve, reject);
+
+
+                // ADD ALL ELEMENTS
+
+                info.append(
+                    heading,
+                    category,
+                    age,
+                    price,
+                    description,
+                    status,
+                    actions
+                );
+
+                card.append(image, info);
+
+                grid.appendChild(card);
+
+            });
+
+        }
+
+
+        // UPDATE REQUEST STATUS
+
+        function updateStatus(index, newStatus) {
+
+            const requests = JSON.parse(
+                localStorage.getItem("valuationRequests") || "[]"
+            );
+
+            if (!requests[index]) return;
+
+            requests[index].status = newStatus;
+
+            localStorage.setItem(
+                "valuationRequests",
+                JSON.stringify(requests)
+            );
+
+            displayRequests();
+
+            alert("Request " + newStatus + " successfully!");
+
+        }
+
+
+        // LOAD REQUESTS
+
+        displayRequests();
+
+    </script>
+
+</body>
+
+</html>

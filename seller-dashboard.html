@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seller Dashboard | Antique Auction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* SELLER DASHBOARD */
+
+        .seller-dashboard {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .seller-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .seller-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #704923;
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .seller-header p {
+            color: #81766b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .seller-header button,
+        .seller-form button {
+            background: #704923;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s ease;
+        }
+
+        .seller-header button:hover,
+        .seller-form button:hover {
+            background: #a47a45;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(50, 35, 20, 0.15);
+        }
+
+        /* SELLER PROFILE */
+
+        .seller-profile {
+            background: #efe3d0;
+            padding: 25px;
+            border: 1px solid #dfd3c3;
+            margin-bottom: 30px;
+            transition: 0.3s ease;
+        }
+
+        .seller-profile:hover {
+            box-shadow: 0 8px 20px rgba(80, 55, 30, 0.10);
+        }
+
+        .seller-profile h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #704923;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .seller-profile p {
+            color: #493522;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        /* DASHBOARD STATISTICS */
+
+        .seller-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #fffaf2;
+            border: 1px solid #d5b98b;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(80, 55, 30, 0.12);
+        }
+
+        .stat-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #9b713e;
+            font-size: 35px;
+        }
+
+        .stat-card p {
+            color: #81766b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* ADD PRODUCT FORM */
+
+        .seller-form {
+            background: #fffaf2;
+            padding: 30px;
+            border: 1px solid #d5b98b;
+            margin-bottom: 40px;
+            transition: 0.3s ease;
+        }
+
+        .seller-form:hover {
+            box-shadow: 0 8px 20px rgba(80, 55, 30, 0.08);
+        }
+
+        .seller-form h2,
+        .seller-dashboard > h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #704923;
+            font-size: 30px;
+            margin-bottom: 22px;
+        }
+
+        .seller-form label {
+            display: block;
+            color: #67482c;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .seller-form input,
+        .seller-form select,
+        .seller-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 20px;
+            border: 1px solid #c5a77b;
+            background: #fffdf9;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .seller-form input:focus,
+        .seller-form select:focus,
+        .seller-form textarea:focus {
+            border-color: #967044;
+            box-shadow: 0 0 7px rgba(150, 112, 68, 0.15);
+        }
+
+        .seller-form textarea {
+            resize: vertical;
+        }
+
+        .seller-form button {
+            margin-top: 5px;
+        }
+
+        #cancelEdit {
+            background: #777;
+            margin-left: 8px;
+            display: none;
+        }
+
+        #cancelEdit:hover {
+            background: #555;
+        }
+
+        #sellerMessage {
+            color: #50733e;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* PRODUCT TABLE */
+
+        .seller-table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+            border: 1px solid #d5b98b;
+        }
+
+        .seller-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fffaf2;
+            min-width: 650px;
+        }
+
+        .seller-table th,
+        .seller-table td {
+            padding: 14px;
+            border: 1px solid #d5b98b;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .seller-table th {
+            background: #704923;
+            color: white;
+            font-weight: 500;
+        }
+
+        .seller-table td {
+            color: #493522;
+        }
+
+        .seller-table tbody tr {
+            transition: background 0.3s ease;
+        }
+
+        .seller-table tbody tr:hover {
+            background: #f2e8d8;
+        }
+
+        .product-image {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            margin: auto;
+        }
+
+        /* EDIT AND DELETE BUTTONS */
+
+        .edit-btn,
+        .delete-btn {
+            padding: 9px 14px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            margin: 3px;
+            transition: 0.3s ease;
+        }
+
+        .edit-btn {
+            background: #9b713e;
+        }
+
+        .edit-btn:hover {
+            background: #765333;
+            transform: translateY(-2px);
+        }
+
+        .delete-btn {
+            background: #b33a3a;
+        }
+
+        .delete-btn:hover {
+            background: #8f2929;
+            transform: translateY(-2px);
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DESKTOP AND TABLET */
+
+        @media (max-width: 900px) {
+
+            .seller-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .seller-dashboard {
+                padding: 12px;
+                margin: 25px auto;
+            }
+
+            .seller-header h1 {
+                font-size: 35px;
+            }
+
+            .seller-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .seller-form {
+                padding: 18px;
+            }
+
+            .seller-profile {
+                padding: 18px;
+            }
+
+            .seller-form h2,
+            .seller-dashboard > h2 {
+                font-size: 26px;
+            }
+
+            #cancelEdit {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="seller-dashboard">
+
+        <!-- HEADER -->
+
+        <div class="seller-header">
+
+            <h1>Seller Dashboard</h1>
+
+            <p>Manage your antique products and auctions</p>
+
+            <button type="button" onclick="logoutUser()">
+                Logout
+            </button>
+
+        </div>
+
+        <!-- SELLER PROFILE -->
+
+        <div class="seller-profile">
+
+            <h2>Seller Profile</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <span id="sellerName">Seller Name</span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="sellerEmail">seller@example.com</span>
+            </p>
+
+        </div>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <div class="seller-stats">
+
+            <div class="stat-card">
+                <h2 id="totalProducts">0</h2>
+                <p>Total Products Listed</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="activeAuctions">0</h2>
+                <p>Active Auctions</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="soldProducts">0</h2>
+                <p>Sold Products</p>
+            </div>
+
+        </div>
+
+        <!-- ADD PRODUCT FORM -->
+
+        <div class="seller-form">
+
+            <h2 id="formTitle">Add New Antique</h2>
+
+            <form id="productForm">
+
+                <label for="productName">Product Name</label>
+
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Enter product name"
+                    required
+                >
+
+                <label for="productCategory">Product Category</label>
+
+                <select id="productCategory" required>
+
+                    <option value="">Select Category</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value="Collectibles">Collectibles</option>
+                    <option value="Paintings">Paintings</option>
+                    <option value="Furniture">Antique Furniture</option>
+
+                </select>
+
+                <label for="startingPrice">Starting Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="startingPrice"
+                    placeholder="Enter starting price"
+                    min="1"
+                    required
+                >
+
+                <label for="productDescription">Product Description</label>
+
+                <textarea
+                    id="productDescription"
+                    placeholder="Describe your antique product"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <label for="productImage">Upload Product Image</label>
+
+                <input
+                    type="file"
+                    id="productImage"
+                    accept="image/*"
+                >
+
+                <button type="submit" id="submitButton">
+                    Add Product
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEdit"
+                    onclick="cancelEditing()"
+                >
+                    Cancel
+                </button>
+
+                <p id="sellerMessage" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+        <!-- PRODUCT LIST -->
+
+        <h2>My Listed Products</h2>
+
+        <div class="seller-table-container">
+
+            <table class="seller-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Starting Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="productList">
+
+                    <tr>
+                        <td colspan="6">No products added yet.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // LOGIN PROTECTION
+
+        let user = null;
+
+        try {
+
+            user = JSON.parse(
+                localStorage.getItem("antiqueUser") || "null"
+            );
+
+        } catch (error) {
+
+            user = null;
+
+        }
+
+        if (!user || user.role !== "seller") {
+
+            alert("Please login with your seller account!");
+
+            window.location.replace("login.html");
+
+        } else {
+
+            document.getElementById("sellerName").textContent =
+                user.name || "Seller Name";
+
+            document.getElementById("sellerEmail").textContent =
+                user.email || "seller@example.com";
+
+        }
+
+        // LOGOUT
+
+        function logoutUser() {
+
+            localStorage.removeItem("antiqueUser");
+
+            alert("Logged out successfully!");
+
+            window.location.href = "index.html";
+
+        }
+
+        // LOAD PRODUCTS
+
+        let products = [];
+
+        try {
+
+            products = JSON.parse(
+                localStorage.getItem("sellerProducts") || "[]"
+            );
+
+            if (!Array.isArray(products)) {
+                products = [];
+            }
+
+        } catch (error) {
+
+            products = [];
+
+        }
+
+        const productList =
+            document.getElementById("productList");
+
+        const totalProducts =
+            document.getElementById("totalProducts");
+
+        let editingIndex = null;
+
+        // SAVE PRODUCTS
+
+        function saveProducts() {
+
+            localStorage.setItem(
+                "sellerProducts",
+                JSON.stringify(products)
+            );
+
+        }
+
+        // DISPLAY PRODUCTS
+
+        function displayProducts() {
+
+            productList.innerHTML = "";
+
+            totalProducts.textContent = products.length;
+
+            const activeCount = products.filter(
+                product => product.status !== "Sold"
+            ).length;
+
+            const soldCount = products.filter(
+                product => product.status === "Sold"
+            ).length;
+
+            document.getElementById("activeAuctions").textContent =
+                activeCount;
+
+            document.getElementById("soldProducts").textContent =
+                soldCount;
+
+            if (products.length === 0) {
+
+                productList.innerHTML = `
+                    <tr>
+                        <td colspan="6">No products added yet.</td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+            products.forEach(function(product, index) {
+
+                const row = document.createElement("tr");
+
+                const imageCell = document.createElement("td");
+
+                if (product.image) {
+
+                    const img = document.createElement("img");
+
+                    img.src = product.image;
+                    img.className = "product-image";
+                    img.alt = product.name || "Antique product";
+
+                    imageCell.appendChild(img);
+
+                } else {
+
+                    imageCell.textContent = "No Image";
+
+                }
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = product.name || "";
+
+                const categoryCell = document.createElement("td");
+                categoryCell.textContent = product.category || "";
+
+                const priceCell = document.createElement("td");
+
+                priceCell.textContent =
+                    "₹" + Number(product.price || 0).toLocaleString("en-IN");
+
+                const statusCell = document.createElement("td");
+                statusCell.textContent = product.status || "Listed";
+
+                const actionCell = document.createElement("td");
+
+                const editButton = document.createElement("button");
+
+                editButton.textContent = "Edit";
+                editButton.className = "edit-btn";
+
+                editButton.onclick = function() {
+                    editProduct(index);
+                };
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = function() {
+                    deleteProduct(index);
+                };
+
+                actionCell.appendChild(editButton);
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(imageCell);
+                row.appendChild(nameCell);
+                row.appendChild(categoryCell);
+                row.appendChild(priceCell);
+                row.appendChild(statusCell);
+                row.appendChild(actionCell);
+
+                productList.appendChild(row);
+
+            });
+
+        }
+
+        // INITIAL DISPLAY
+
+        displayProducts();
+
+        // ADD / EDIT PRODUCT
+
+        document.getElementById("productForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("productName").value.trim();
+
+            const category =
+                document.getElementById("productCategory").value;
+
+            const price =
+                document.getElementById("startingPrice").value;
+
+            const description =
+                document.getElementById("productDescription").value.trim();
+
+            const imageFile =
+                document.getElementById("productImage").files[0];
+
+            if (Number(price) <= 0) {
+
+                alert("Please enter a valid starting price.");
+
+                return;
+
+            }
+
+            if (imageFile && !imageFile.type.startsWith("image/")) {
+
+                alert("Please select a valid image.");
+
+                return;
+
+            }
+
+            if (imageFile && imageFile.size > 5 * 1024 * 1024) {
+
+                alert("Please select an image smaller than 5 MB.");
+
+                return;
+
+            }
+
+            function saveProduct(imageData) {
+
+                const product = {
+
+                    name: name,
+                    category: category,
+                    price: price,
+                    description: description,
+                    image: imageData,
+
+                    status: editingIndex !== null
+                        ? (products[editingIndex].status || "Listed")
+                        : "Listed"
+
+                };
+
+                if (editingIndex !== null) {
+
+                    products[editingIndex] = product;
+                    editingIndex = null;
+
+                    document.getElementById("sellerMessage").textContent =
+                        "Product updated successfully!";
+
+                } else {
+
+                    products.push(product);
+
+                    document.getElementById("sellerMessage").textContent =
+                        "Product added successfully!";
+
+                }
+
+                try {
+
+                    saveProducts();
+
+                    displayProducts();
+
+                    document.getElementById("productForm").reset();
+
+                    document.getElementById("formTitle").textContent =
+                        "Add New Antique";
+
+                    document.getElementById("submitButton").textContent =
+                        "Add Product";
+
+                    document.getElementById("cancelEdit").style.display =
+                        "none";
+
+                } catch (error) {
+
+                    alert("Storage is full. Please use a smaller image.");
+
+                }
+
+            }
+
+            // IMAGE RESIZING
+
+            if (imageFile) {
+
+                const reader = new FileReader();
+
+                reader.onload = function() {
+
+                    const img = new Image();
+
+                    img.onload = function() {
+
+                        const canvas = document.createElement("canvas");
+
+                        const maxWidth = 600;
+                        const maxHeight = 600;
+
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+
+                            if (width > maxWidth) {
+
+                                height *= maxWidth / width;
+                                width = maxWidth;
+
+                            }
+
+                        } else {
+
+                            if (height > maxHeight) {
+
+                                width *= maxHeight / height;
+                                height = maxHeight;
+
+                            }
+
+                        }
+
+                        canvas.width = Math.round(width);
+                        canvas.height = Math.round(height);
+
+                        const ctx = canvas.getContext("2d");
+
+                        ctx.drawImage(
+                            img,
+                            0,
+                            0,
+                            canvas.width,
+                            canvas.height
+                        );
+
+                        const imageData = canvas.toDataURL(
+                            "image/jpeg",
+                            0.7
+                        );
+
+                        saveProduct(imageData);
+
+                    };
+
+                    img.onerror = function() {
+                        alert("Unable to process image.");
+                    };
+
+                    img.src = reader.result;
+
+                };
+
+                reader.onerror = function() {
+                    alert("Unable to read image.");
+                };
+
+                reader.readAsDataURL(imageFile);
+
+            } else {
+
+                const oldImage = editingIndex !== null
+                    ? products[editingIndex].image
+                    : "";
+
+                saveProduct(oldImage);
+
+            }
+
+        });
+
+        // EDIT PRODUCT
+
+        function editProduct(index) {
+
+            const product = products[index];
+
+            editingIndex = index;
+
+            document.getElementById("productName").value =
+                product.name || "";
+
+            document.getElementById("productCategory").value =
+                product.category || "";
+
+            document.getElementById("startingPrice").value =
+                product.price || "";
+
+            document.getElementById("productDescription").value =
+                product.description || "";
+
+            document.getElementById("formTitle").textContent =
+                "Edit Antique Product";
+
+            document.getElementById("submitButton").textContent =
+                "Update Product";
+
+            document.getElementById("cancelEdit").style.display =
+                "inline-block";
+
+            document.getElementById("sellerMessage").textContent =
+                "Editing selected product.";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        // CANCEL EDIT
+
+        function cancelEditing() {
+
+            editingIndex = null;
+
+            document.getElementById("productForm").reset();
+
+            document.getElementById("formTitle").textContent =
+                "Add New Antique";
+
+            document.getElementById("submitButton").textContent =
+                "Add Product";
+
+            document.getElementById("cancelEdit").style.display =
+                "none";
+
+            document.getElementById("sellerMessage").textContent = "";
+
+        }
+
+        // DELETE PRODUCT
+
+        function deleteProduct(index) {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this product?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            products.splice(index, 1);
+
+            try {
+
+                saveProducts();
+
+                displayProducts();
+
+                document.getElementById("sellerMessage").textContent =
+                    "Product deleted successfully!";
+
+            } catch (error) {
+
+                alert("Unable to update product storage.");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
