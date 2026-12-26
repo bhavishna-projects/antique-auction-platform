@@ -10,9 +10,7 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- VALUATION REQUESTS STYLE -->
     <style>
-
         .valuation-display {
             padding: 70px 8%;
             background: #f8f4ed;
@@ -34,10 +32,7 @@
 
         .valuation-grid {
             display: grid;
-            grid-template-columns: repeat(
-                auto-fill,
-                minmax(260px, 320px)
-            );
+            grid-template-columns: repeat(auto-fill, minmax(260px, 320px));
             gap: 25px;
         }
 
@@ -100,6 +95,11 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        .valuation-actions button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .valuation-approve {
             background: #526b4b;
         }
@@ -116,15 +116,11 @@
         }
 
         @media(max-width: 600px) {
-
             .valuation-grid {
                 grid-template-columns: 1fr;
             }
-
         }
-
     </style>
-
 </head>
 
 <body>
@@ -151,7 +147,6 @@
         </div>
 
     </header>
-
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
@@ -185,15 +180,12 @@
         </div>
 
         <div class="hero-image">
-
             <img
                 src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=1000"
                 alt="Vintage antique painting">
-
         </div>
 
     </section>
-
 
     <!-- COLLECTIONS SECTION -->
     <section class="collections" id="collections">
@@ -210,7 +202,6 @@
 
         </div>
 
-
         <!-- SEARCH AND FILTER -->
         <div class="search-filter">
 
@@ -220,20 +211,16 @@
                 placeholder="Search antique products...">
 
             <select id="categoryFilter">
-
                 <option value="all">All Categories</option>
                 <option value="jewellery">Jewellery</option>
                 <option value="collectibles">Collectibles</option>
                 <option value="paintings">Paintings</option>
-
             </select>
 
         </div>
 
-
         <!-- PRODUCT CARDS -->
         <div class="product-container" id="productContainer">
-
 
             <!-- PRODUCT 1 -->
             <div class="product-card" data-category="jewellery">
@@ -254,23 +241,17 @@
                         class="bid-btn"
                         data-name="Vintage Jewellery"
                         data-price="5000">
-
                         Place Bid
-
                     </button>
 
                     <a
                         href="product-details.html?product=jewellery"
                         class="primary-btn">
-
                         View Details →
-
                     </a>
 
                 </div>
-
             </div>
-
 
             <!-- PRODUCT 2 -->
             <div class="product-card" data-category="collectibles">
@@ -291,23 +272,17 @@
                         class="bid-btn"
                         data-name="Antique Collectibles"
                         data-price="8000">
-
                         Place Bid
-
                     </button>
 
                     <a
                         href="product-details.html?product=collectibles"
                         class="primary-btn">
-
                         View Details →
-
                     </a>
 
                 </div>
-
             </div>
-
 
             <!-- PRODUCT 3 -->
             <div class="product-card" data-category="paintings">
@@ -328,23 +303,17 @@
                         class="bid-btn"
                         data-name="Classic Paintings"
                         data-price="12000">
-
                         Place Bid
-
                     </button>
 
                     <a
                         href="product-details.html?product=paintings"
                         class="primary-btn">
-
                         View Details →
-
                     </a>
 
                 </div>
-
             </div>
-
 
         </div>
 
@@ -353,7 +322,6 @@
         </p>
 
     </section>
-
 
     <!-- UPCOMING AUCTIONS -->
     <section class="auctions" id="auctions">
@@ -377,7 +345,6 @@
 
     </section>
 
-
     <!-- EXPERT VALUATION SECTION -->
     <section class="about" id="valuation">
 
@@ -398,7 +365,6 @@
 
     </section>
 
-
     <!-- VALUATION REQUESTS DISPLAY -->
     <section class="valuation-display">
 
@@ -415,13 +381,12 @@
         </div>
 
         <div class="valuation-count" id="homeValuationCount">
-            Total Requests: 0
+            Loading valuation requests...
         </div>
 
         <div class="valuation-grid" id="homeValuationGrid"></div>
 
     </section>
-
 
     <!-- SELLER DASHBOARD SECTION -->
     <section class="about" id="seller">
@@ -443,7 +408,6 @@
 
     </section>
 
-
     <!-- ABOUT SECTION -->
     <section class="about" id="about">
 
@@ -461,7 +425,6 @@
 
     </section>
 
-
     <!-- FOOTER -->
     <footer>
 
@@ -476,27 +439,66 @@
 
     </footer>
 
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <!-- EXISTING JAVASCRIPT -->
     <script src="script.js"></script>
 
-
-    <!-- VALUATION REQUEST JAVASCRIPT -->
+    <!-- SUPABASE VALUATION REQUESTS -->
     <script>
 
-        function displayHomeValuationRequests() {
+        const SUPABASE_URL =
+            "https://rkusqtbmcjjbbbgziqfl.supabase.co";
 
-            const requests = JSON.parse(
-                localStorage.getItem("valuationRequests") || "[]"
-            );
+        const SUPABASE_KEY =
+            "sb_publishable_x7qhKNHHzO8IvRDD6G-uvQ__S1zlARX";
 
-            const grid = document.getElementById("homeValuationGrid");
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
 
-            const count = document.getElementById("homeValuationCount");
+        // DISPLAY REQUESTS FROM SUPABASE
+        async function displayHomeValuationRequests() {
+
+            const grid =
+                document.getElementById("homeValuationGrid");
+
+            const count =
+                document.getElementById("homeValuationCount");
 
             grid.replaceChildren();
 
-            count.textContent = "Total Requests: " + requests.length;
+            count.textContent = "Loading valuation requests...";
+
+            const { data: requests, error } = await supabaseClient
+                .from("valuation_requests")
+                .select("*")
+                .order("submitted_date", { ascending: false });
+
+            if (error) {
+
+                console.error("Supabase loading error:", error);
+
+                count.textContent =
+                    "Unable to load valuation requests.";
+
+                const errorMessage =
+                    document.createElement("div");
+
+                errorMessage.className = "valuation-empty";
+
+                errorMessage.textContent =
+                    "Could not load requests. Please refresh the page and try again.";
+
+                grid.appendChild(errorMessage);
+
+                return;
+            }
+
+            count.textContent =
+                "Total Requests: " + requests.length;
 
             if (requests.length === 0) {
 
@@ -510,61 +512,53 @@
                 grid.appendChild(empty);
 
                 return;
-
             }
 
-            requests.forEach((request, index) => {
+            requests.forEach((request) => {
 
                 const card = document.createElement("div");
 
                 card.className = "valuation-card";
 
-
                 const image = document.createElement("img");
 
-                image.alt = request.productName || "Antique product";
+                image.alt =
+                    request.product_name || "Antique product";
 
-                if (request.image) {
+                image.src = request.image || "";
 
-                    image.src = request.image;
-
+                if (!request.image) {
+                    image.style.display = "none";
                 }
-
 
                 const info = document.createElement("div");
 
                 info.className = "valuation-info";
 
-
                 const heading = document.createElement("h3");
 
                 heading.textContent =
-                    request.productName || "Unnamed Product";
-
+                    request.product_name || "Unnamed Product";
 
                 const category = document.createElement("p");
 
                 category.textContent =
                     "Category: " + (request.category || "N/A");
 
-
                 const age = document.createElement("p");
 
                 age.textContent =
                     "Estimated Age: " + (request.age || "N/A");
-
 
                 const price = document.createElement("p");
 
                 price.textContent =
                     "Expected Price: ₹" + (request.price || "N/A");
 
-
                 const description = document.createElement("p");
 
                 description.textContent =
                     "Description: " + (request.description || "N/A");
-
 
                 const status = document.createElement("span");
 
@@ -573,11 +567,9 @@
                 status.textContent =
                     "Status: " + (request.status || "Pending");
 
-
                 const actions = document.createElement("div");
 
                 actions.className = "valuation-actions";
-
 
                 const approve = document.createElement("button");
 
@@ -585,6 +577,16 @@
 
                 approve.textContent = "Approve";
 
+                approve.disabled = request.status === "Approved";
+
+                approve.addEventListener("click", () => {
+
+                    updateHomeValuationStatus(
+                        request.id,
+                        "Approved"
+                    );
+
+                });
 
                 const reject = document.createElement("button");
 
@@ -592,23 +594,18 @@
 
                 reject.textContent = "Reject";
 
-
-                approve.addEventListener("click", () => {
-
-                    updateHomeValuationStatus(index, "Approved");
-
-                });
-
+                reject.disabled = request.status === "Rejected";
 
                 reject.addEventListener("click", () => {
 
-                    updateHomeValuationStatus(index, "Rejected");
+                    updateHomeValuationStatus(
+                        request.id,
+                        "Rejected"
+                    );
 
                 });
 
-
                 actions.append(approve, reject);
-
 
                 info.append(
                     heading,
@@ -620,7 +617,6 @@
                     actions
                 );
 
-
                 card.append(image, info);
 
                 grid.appendChild(card);
@@ -629,33 +625,40 @@
 
         }
 
+        // UPDATE REQUEST STATUS IN SUPABASE
+        async function updateHomeValuationStatus(
+            requestId,
+            newStatus
+        ) {
 
-        function updateHomeValuationStatus(index, newStatus) {
+            const { error } = await supabaseClient
+                .from("valuation_requests")
+                .update({ status: newStatus })
+                .eq("id", requestId);
 
-            const requests = JSON.parse(
-                localStorage.getItem("valuationRequests") || "[]"
-            );
+            if (error) {
 
-            if (!requests[index]) return;
+                console.error("Supabase update error:", error);
 
-            requests[index].status = newStatus;
+                alert(
+                    "Unable to update request. Please try again."
+                );
 
-            localStorage.setItem(
-                "valuationRequests",
-                JSON.stringify(requests)
+                return;
+            }
+
+            alert(
+                "Request " + newStatus + " successfully!"
             );
 
             displayHomeValuationRequests();
 
-            alert("Request " + newStatus + " successfully!");
-
         }
 
-
+        // LOAD REQUESTS WHEN PAGE OPENS
         displayHomeValuationRequests();
 
     </script>
 
 </body>
-
 </html>
